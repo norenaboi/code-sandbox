@@ -198,7 +198,12 @@ function markdownToHtml(src) {
     return `\x02${blocks.length - 1}\x03`;
   }
   function unstash(s) {
-    return s.replace(/\x02(\d+)\x03/g, (_, i) => blocks[Number(i)]);
+    let prev;
+    do {
+      prev = s;
+      s = s.replace(/\x02(\d+)\x03/g, (_, i) => blocks[Number(i)] ?? "");
+    } while (s !== prev);
+    return s;
   }
 
   // ── Inline rule runner (used for headings, list items, blockquotes, etc.) ──
