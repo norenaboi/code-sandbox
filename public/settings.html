@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Settings — code-sandbox</title>
+        <link rel="stylesheet" href="/css/main.css" />
+        <link rel="stylesheet" href="/css/settings.css" />
+    </head>
+    <body class="settings-page">
+        <nav class="navbar">
+            <div class="navbar-left">
+                <a href="/" class="icon-btn" title="Back">
+                    <i data-lucide="arrow-left"></i>
+                </a>
+                <span class="app-name">Settings</span>
+            </div>
+            <div class="navbar-right"></div>
+        </nav>
+
+        <main class="settings-main">
+            <form id="settings-form" class="settings-form" autocomplete="off">
+                <section class="settings-section">
+                    <h2 class="section-title">Editor</h2>
+
+                    <div class="setting-row">
+                        <label class="setting-label" for="font-size"
+                            >Font size</label
+                        >
+                        <input
+                            type="number"
+                            id="font-size"
+                            name="fontSize"
+                            class="setting-input setting-input-number"
+                            min="10"
+                            max="24"
+                            value="14"
+                        />
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label" for="tab-size"
+                            >Tab size</label
+                        >
+                        <select
+                            id="tab-size"
+                            name="tabSize"
+                            class="setting-select"
+                        >
+                            <option value="2">2</option>
+                            <option value="4">4</option>
+                            <option value="8">8</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label" for="word-wrap"
+                            >Word wrap</label
+                        >
+                        <label class="toggle">
+                            <input
+                                type="checkbox"
+                                id="word-wrap"
+                                name="wordWrap"
+                            />
+                            <span class="toggle-track"
+                                ><span class="toggle-thumb"></span
+                            ></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label" for="minimap"
+                            >Minimap</label
+                        >
+                        <label class="toggle">
+                            <input
+                                type="checkbox"
+                                id="minimap"
+                                name="minimap"
+                            />
+                            <span class="toggle-track"
+                                ><span class="toggle-thumb"></span
+                            ></span>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h2 class="section-title">Behavior</h2>
+
+                    <div class="setting-row">
+                        <label class="setting-label" for="auto-run"
+                            >Auto-run</label
+                        >
+                        <label class="toggle">
+                            <input
+                                type="checkbox"
+                                id="auto-run"
+                                name="autoRun"
+                            />
+                            <span class="toggle-track"
+                                ><span class="toggle-thumb"></span
+                            ></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label" for="debounce-delay">
+                            Debounce delay
+                            <span class="setting-hint">ms</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="debounce-delay"
+                            name="debounceDelay"
+                            class="setting-input setting-input-number"
+                            min="300"
+                            max="2000"
+                            step="100"
+                            value="500"
+                        />
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label" for="default-language"
+                            >Default language</label
+                        >
+                        <select
+                            id="default-language"
+                            name="defaultLanguage"
+                            class="setting-select"
+                        >
+                            <option value="html">HTML</option>
+                            <option value="html+css+js">HTML + CSS + JS</option>
+                            <option value="markdown">Markdown</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h2 class="section-title">Appearance</h2>
+
+                    <div class="setting-row">
+                        <label class="setting-label" for="editor-theme"
+                            >Editor theme</label
+                        >
+                        <select
+                            id="editor-theme"
+                            name="editorTheme"
+                            class="setting-select"
+                        >
+                            <option value="vs-dark">vs-dark</option>
+                            <option value="hc-black">hc-black</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Actions -->
+                <div class="settings-actions">
+                    <button type="submit" class="btn btn-primary" id="btn-save">
+                        Save settings
+                    </button>
+                    <button type="button" class="btn btn-ghost" id="btn-reset">
+                        Reset to defaults
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+        <script src="/js/settings.js"></script>
+    </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>code-sandbox</title>
+        <link rel="stylesheet" href="/css/main.css" />
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="navbar-left">
+                <span class="app-name">code-sandbox</span>
+                <select
+                    id="language-select"
+                    class="lang-select"
+                    title="Language"
+                >
+                    <option value="html">HTML</option>
+                    <option value="html+css+js">HTML + CSS + JS</option>
+                    <option value="markdown">Markdown</option>
+                </select>
+            </div>
+            <div class="navbar-right">
+                <a
+                    href="/settings"
+                    class="icon-btn"
+                    id="btn-settings"
+                    title="Settings"
+                >
+                    <i data-lucide="settings"></i>
+                </a>
+                <button
+                    class="icon-btn accent"
+                    id="btn-run"
+                    title="Run (Ctrl+Enter)"
+                >
+                    <i data-lucide="play"></i>
+                </button>
+                <button class="icon-btn danger" id="btn-clear" title="Clear">
+                    <i data-lucide="trash-2"></i>
+                </button>
+            </div>
+        </nav>
+
+        <main class="workspace">
+            <div class="panel editor-panel" id="editor-panel">
+                <div id="single-editor-wrap">
+                    <div id="monaco-editor"></div>
+                </div>
+
+                <div id="triple-editor-wrap" class="hidden">
+                    <div class="sub-panel" id="sub-html">
+                        <div class="sub-label">HTML</div>
+                        <div class="sub-editor" id="editor-html"></div>
+                    </div>
+
+                    <div
+                        class="row-divider"
+                        id="row-div-1"
+                        title="Drag to resize"
+                    ></div>
+
+                    <div class="sub-panel" id="sub-css">
+                        <div class="sub-label">CSS</div>
+                        <div class="sub-editor" id="editor-css"></div>
+                    </div>
+
+                    <div
+                        class="row-divider"
+                        id="row-div-2"
+                        title="Drag to resize"
+                    ></div>
+
+                    <div class="sub-panel" id="sub-js">
+                        <div class="sub-label">JS</div>
+                        <div class="sub-editor" id="editor-js"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider" id="divider" title="Drag to resize"></div>
+
+            <div class="panel preview-panel" id="preview-panel">
+                <iframe
+                    id="preview-frame"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"
+                    title="Preview"
+                ></iframe>
+            </div>
+        </main>
+
+        <footer class="status-bar">
+            <span id="status-language">html</span>
+            <span class="status-sep">|</span>
+            <span id="status-cursor">Ln 1, Col 1</span>
+            <span class="status-sep">|</span>
+            <span id="status-autorun">Auto-run: on</span>
+        </footer>
+
+        <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/loader.js"></script>
+        <script src="/js/markdown.js"></script>
+        <script src="/js/main.js"></script>
+    </body>
+</html>
