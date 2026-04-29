@@ -21,7 +21,7 @@ cd code-sandbox
 npm install
 ```
 
-2. Optionally create a `.env` file to override the default port:
+2. (OPTIONAL) Create a `.env` file to override the default port:
 
 ```
 PORT=8080
