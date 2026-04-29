@@ -1,7 +1,3 @@
-# code-sandbox
-
-A minimal, browser-based code snippet sandbox with a live preview. Write HTML, CSS, JavaScript, or Markdown in the editor and see the result rendered instantly in a side-by-side preview panel.
-
 ## Features
 
 - **Three modes**
